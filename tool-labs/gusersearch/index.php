@@ -19,10 +19,12 @@ $backend->profiler->start('initialize');
 
 /* get arguments */
 $name = $backend->getRouteValue() ?? $backend->getString('name');
+$isNameBroken = $name !== null && !mb_check_encoding($name, 'UTF-8'); // DB query fails for invalid UTF-8 (e.g. from an unencoded '%' in a manual URL)
+
 $useRegex = $backend->getBool('regex') ?? false;
 $showLocked = $backend->getBool('show_locked') ?? false;
 $caseInsensitive = $backend->getBool('icase') ?? false;
-$deferRun = $backend->defer->shouldDefer();
+$deferRun = $backend->defer->shouldDefer() && !$isNameBroken;
 
 /* add user name filter */
 if ($name != null) {
@@ -104,7 +106,7 @@ $backend->profiler->stop('initialize');
 $backend->profiler->start('query');
 
 $count = 0;
-if (!$deferRun) {
+if (!$deferRun && !$isNameBroken) {
     $engine->query();
     $count = $engine->db->countRows();
 }
@@ -121,10 +123,11 @@ $backend->profiler->start('output');
 ##########
 ## Header + summary
 ##########
-echo "
-    <h2>Search results</h2>
-    <p id='search-summary' class='search-results-", ($deferRun ? 'deferred' : $hasResults), "'>{$backend->formatText($engine->getFormattedSummary(!$deferRun))}.</p>
-";
+echo "<h2>Search results</h2>";
+if ($isNameBroken)
+    echo "<div class='error'>The search text contains invalid characters. If you edited the URL manually, enter your search in the form above to get a valid URL.</div>";
+else
+    echo "<p id='search-summary' class='search-results-", ($deferRun ? 'deferred' : $hasResults), "'>{$backend->formatText($engine->getFormattedSummary(!$deferRun))}.</p>";
 
 ##########
 ## Deferred confirm prompt
@@ -208,7 +211,7 @@ if (!$deferRun) {
         echo "</table>";
     }
 
-    if ($name && (($useRegex && !preg_match('/[+*.]/', $name)) || (!$useRegex && !preg_match('/[_%]/', $name))))
+    if ($name && !$isNameBroken && (($useRegex && !preg_match('/[+*.]/', $name)) || (!$useRegex && !preg_match('/[_%]/', $name))))
         echo "<p><strong><big>※</big></strong>You searched for an exact match; did you want partial matches? See <em>Search syntax</em> above.</p>";
 }
 
