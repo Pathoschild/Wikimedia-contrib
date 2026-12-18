@@ -62,7 +62,7 @@ echo '
     <select name="event" id="event">', "\n";
 
 foreach ($engine->events as $id => $event)
-    echo "<option value='{$id}'", ($id == $engine->event->id ? " selected " : ""), ($event->obsolete ? " class='is-obsolete'" : ""), ">{$event->year} &mdash; {$engine->formatText($event->name)}</option>";
+    echo "<option value='{$id}'", ($id == $engine->event?->id ? " selected " : ""), ($event->obsolete ? " class='is-obsolete'" : ""), ">{$event->year} &mdash; {$engine->formatText($event->name)}</option>";
 
 echo "
         </select>

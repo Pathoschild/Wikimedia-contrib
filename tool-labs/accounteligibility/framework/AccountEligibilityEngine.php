@@ -59,9 +59,9 @@ class AccountEligibilityEngine extends Base
     public ?LocalUser $user = null;
 
     /**
-     * The selected event.
+     * The selected event, or null if the requested event ID is invalid.
      */
-    public Event $event;
+    public ?Event $event;
 
     /**
      * The available wikis.
@@ -125,7 +125,7 @@ class AccountEligibilityEngine extends Base
         foreach ($eventFactory->getEvents() as $event)
             $this->events[$event->id] = $event;
         $this->eventId = $eventId ?? $eventFactory->getDefaultEventID();
-        $this->event = $this->events[$this->eventId];
+        $this->event = $this->events[$this->eventId] ?? null;
         $this->profiler->stop("init events");
 
         /* get wikis */
