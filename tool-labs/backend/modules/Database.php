@@ -77,6 +77,11 @@ class Database
     protected array $exceptions = [];
 
     /**
+     * The last exception handled via {@see Database::handleException()}, if any.
+     */
+    protected ?Exception $lastException = null;
+
+    /**
      * The current DB host name.
      */
     protected ?string $host = null;
@@ -388,7 +393,8 @@ class Database
      *
      * Errors within the callback aren't printed or thrown (regardless of the error mode), and the
      * connection state is restored afterwards so a failure inside doesn't silently break later
-     * queries.
+     * queries. The last error within the callback is available from
+     * {@see Database::getLastErrorMessageForLogs()} if needed.
      *
      * @param callable $callback The code to run.
      * @return mixed The callback's return value.
@@ -398,6 +404,7 @@ class Database
         $prevErrorMode = $this->errorMode;
         $prevBorked = $this->borked;
         $this->errorMode = 0;
+        $this->lastException = null;
 
         try {
             return $callback();
@@ -409,10 +416,25 @@ class Database
     }
 
     /**
+     * Get a one-line summary of the last error handled, intended for log messages.
+     *
+     * See {@see Database::$lastException} to get the error directly.
+     *
+     * @return string The last exception's message, or a placeholder if there was none (e.g. the operation failed without an exception).
+     */
+    protected function getLastErrorMessageForLogs(): string
+    {
+        $message = $this->lastException?->getMessage();
+        return $message !== null && trim($message) !== ''
+            ? preg_replace('/\s+/', ' ', trim($message)) // keep on one line for logs
+            : '(no exception message)';
+    }
+
+    /**
      * Handle an exception.
      * @param Exception $exception The intercepted exception to handle.
      * @param string|null $errorMessage The error message to log (and print if applicable), or null to use the exception message.
-     * @param bool $showDebugInfo Whether to show the debug info from {@see getQueryDebugData} when printing to the page. (The error log always includes it.)
+     * @param bool $showDebugInfo Whether to show the debug info from {@see Database::getQueryDebugData()} when printing to the page. (The error log always includes it.)
      * @throws Exception Throws the received exception if required by the error mode.
      * @return false
      */
@@ -420,6 +442,7 @@ class Database
     {
         // track error
         $this->exceptions[$this->host] = $exception;
+        $this->lastException = $exception;
         $this->borked = true;
 
         // apply error mode

@@ -247,7 +247,7 @@ class Toolserver extends Database
                 if ($chunkRows !== null)
                     $result->rows = array_merge($result->rows, $chunkRows);
                 else {
-                    $this->logger->error("batched query failed on host [$host]; falling back to one query per wiki");
+                    $this->logger->error("batched query failed on host [$host]; falling back to one query per wiki. Error: {$this->getLastErrorMessageForLogs()}");
                     $result->add($this->queryEachWiki($chunk, $sqlTemplate, $values));
                 }
             }
@@ -586,12 +586,16 @@ class Toolserver extends Database
     private function queryEachWiki(array $dbnames, string $sqlTemplate, array $values): WikiQueryResult
     {
         $result = new WikiQueryResult();
+        $errors = []; // error message => failed dbnames
 
         // fetch results
-        $this->withSuppressedErrors(function() use ($dbnames, $sqlTemplate, $values, $result) {
+        $this->withSuppressedErrors(function() use ($dbnames, $sqlTemplate, $values, $result, &$errors) {
             foreach ($dbnames as $dbname) {
+                $this->lastException = null;
+
                 if (!$this->tryConnect($dbname)) { // also clears the error state left a previous failed batch
                     $result->failedWikis[] = $dbname;
+                    $errors[$this->getLastErrorMessageForLogs()][] = $dbname;
                     continue;
                 }
 
@@ -599,12 +603,14 @@ class Toolserver extends Database
                 $query = $this->query($sql, $values);
                 if (!$query) {
                     $result->failedWikis[] = $dbname;
+                    $errors[$this->getLastErrorMessageForLogs()][] = $dbname;
                     continue;
                 }
 
                 $wikiRows = $query->fetchAllAssoc();
                 if ($wikiRows === false) {
                     $result->failedWikis[] = $dbname;
+                    $errors[$this->getLastErrorMessageForLogs()][] = $dbname;
                     continue;
                 }
 
@@ -613,8 +619,12 @@ class Toolserver extends Database
             }
         });
 
-        if ($result->failedWikis)
-            $this->logger->error('query failed on some wikis: [' . implode(', ', $result->failedWikis) . '].');
+        if ($errors) {
+            $summaries = [];
+            foreach ($errors as $message => $failedDbNames)
+                $summaries[] = '[' . implode(', ', $failedDbNames) . "]: $message";
+            $this->logger->error('query failed on some wikis: ' . implode('; ', $summaries));
+        }
 
         return $result;
     }
