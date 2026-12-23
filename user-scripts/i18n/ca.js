@@ -25,11 +25,15 @@ pathoschild.i18n = {
         undo: "Desfés darrer canvi",                  // button text
         undoTooltip: "Desfà el darrer canvi",         // button tooltip
         save: "Desa canvis",                          // button text
-        saveTooltip: "Desa aquesta sessió per usar-la més endavant", // button tooltip        
+        saveTooltip: "Desa aquesta sessió per usar-la més endavant", // button tooltip
+        load: "load",                                 // dropdown button text
+        loadTooltip: "Load a saved session",          // dropdown button tooltip
 
         // session management
         nameSession: "Introdueixi un nom per aquesta sessió", // the prompt shown when saving the session
-        loadSession: 'Carregar sessió "{name}"',      // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Esborrar sessió "{name}"'     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        loadSession: 'Carregar sessió "{name}"',              // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: 'Esborrar sessió "{name}"',            // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

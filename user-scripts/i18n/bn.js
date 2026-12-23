@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "সর্বশেষ প্রয়োগ বাতিল করবে",           // button tooltip
         save: "সংরক্ষণ",                                 // button text
         saveTooltip: "পরে ব্যবহার করার জন্য এই সেশন সংরক্ষণ করুন", // button tooltip
+        load: "load",                                 // dropdown button text
+        loadTooltip: "Load a saved session",          // dropdown button tooltip
 
         // session management
         nameSession: "এই সেশনের জন্য একটি নাম লিখুন", // the prompt shown when saving the session
         loadSession: 'সেশন "{name}" লোড করুন',         // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'সেশন "{name}" অপসারণ করুন'      // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        deleteSession: 'সেশন "{name}" অপসারণ করুন',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

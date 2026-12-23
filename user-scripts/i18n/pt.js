@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "Desfazer a última aplicação",              // button tooltip
         save: "salvar",                                          // button text
         saveTooltip: "Salvar esta sessão para uso posterior",    // button tooltip
+        load: "load",                                            // dropdown button text
+        loadTooltip: "Load a saved session",                     // dropdown button tooltip
 
         // session management
-        nameSession: "Forneça um nome para esta sessão",         // the prompt shown when saving the session
-        loadSession: 'Carregar a sessão "{name}"',            // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Apagar a sessão "{name}"'                  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        nameSession: "Forneça um nome para esta sessão", // the prompt shown when saving the session
+        loadSession: 'Carregar a sessão "{name}"',       // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: 'Apagar a sessão "{name}"',       // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}"    // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

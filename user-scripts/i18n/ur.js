@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "آخری تنفیذ کا استرجع کریں",           // button tooltip
         save: "محفوظ کریں",                                 // button text
         saveTooltip: "آئندہ استعمال کے لیے اس نشست کو محفوظ کریں", // button tooltip
+        load: "load",                                 // dropdown button text
+        loadTooltip: "Load a saved session",          // dropdown button tooltip
 
         // session management
         nameSession: "اس نشست کا نام درج کریں", // the prompt shown when saving the session
         loadSession: '"{name}" نشست لوڈ کریں',         // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: '"{name}" نشست حذف کریں'      // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        deleteSession: '"{name}" نشست حذف کریں',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

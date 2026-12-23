@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "撤销上一步应用",        // button tooltip
         save: "保存方案",                          // button text
         saveTooltip: "保存该会话以便下次使用", // button tooltip
+        load: "load",                                 // dropdown button text
+        loadTooltip: "Load a saved session",          // dropdown button tooltip
 
         // session management
         nameSession: "输入该会话的名称：", // the prompt shown when saving the session
         loadSession: '载入会话"{name}"',    // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: '删除会话"{name}"'   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        deleteSession: '删除会话"{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

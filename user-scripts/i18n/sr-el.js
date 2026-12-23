@@ -21,15 +21,19 @@ pathoschild.i18n = {
         addPatterns: "Dodaj šablone",            // button text
         addPatternsTooltip: "Dodaj polje za pretragu i zamenu", // button tooltip
         apply: "Primeni",                        // button text
-        applyTooltip: "Izvedite gornje šablone",  // button tooltip
+        applyTooltip: "Izvedite gornje šablone", // button tooltip
         undo: "Poništi prethodnu izmenu",        // button text
         undoTooltip: "Poništi prethodnu izmenu", // button tooltip
         save: "Sačuvaj",                         // button text
         saveTooltip: "Sačuvaj ovu sesiju za kasnije korišćenje", // button tooltip
+        load: "load",                            // dropdown button text
+        loadTooltip: "Load a saved session",     // dropdown button tooltip
 
         // session management
         nameSession: "Unesi ime za ovu sesiju",  // the prompt shown when saving the session
-        loadSession: "Učitaj sesiju «{name}»",  // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: "Ukloni sesiju «{name}»"   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        loadSession: "Učitaj sesiju «{name}»",   // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: "Ukloni sesiju «{name}»", // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

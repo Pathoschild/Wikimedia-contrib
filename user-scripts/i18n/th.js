@@ -6,8 +6,8 @@
 var pathoschild = pathoschild || {};
 pathoschild.i18n = {
     templatescript: {
-        defaultHeaderText: "แม่แบบสคริปต์", 	// the sidebar header text label for the default group
-        regexEditor: "แก้ไขด้วย RegEx"     	// the default 'regex editor' script
+        defaultHeaderText: "แม่แบบสคริปต์",     // the sidebar header text label for the default group
+        regexEditor: "แก้ไขด้วย RegEx"         // the default 'regex editor' script
     },
     regexeditor: {
         // main UI
@@ -26,11 +26,15 @@ pathoschild.i18n = {
         undoTooltip: "ย้อนกลับการใช้งานก่อนหน้า",         	// button tooltip
         save: "บันทึก",                               	// button text
         saveTooltip: "บันทึกไว้สำหรับการใช้ในครั้งถัดไป",     	// button tooltip
+        load: "load",                             	// dropdown button text
+        loadTooltip: "Load a saved session",      	// dropdown button tooltip
 
         // session management
         nameSession: "ตั้งชื่อสำหรับการตั้งค่านี้",           	// the prompt shown when saving the session
         loadSession: 'โหลด "{name}"',                	// tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'ลบ "{name}"'                 	// tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        deleteSession: 'ลบ "{name}"',                	// tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 
 

@@ -15,7 +15,7 @@ pathoschild.i18n = {
         instructions: "Entrez un nombre quelconque d'expressions régulières à exécuter. Le motif de recherche peut être « {code|text=texte simple} » ou un motif regex tel que « {code|text=/motif/modificateurs} », et le remplacement peut contenir des groupes de référence tel que « {code|text=$1} » (voir {helplink|text=un tutoriel (en anglais)|title=tutoriel de regex JavaScript|url=https://www.regular-expressions.info/javascript.html}).",
         search: "Recherche",                             // the search input label
         replace: "Remplacement",                         // the replace input label
-        closeEditor: "Fermer l'éditeur de regex",       // tooltip shown for the close-editor icon
+        closeEditor: "Fermer l'éditeur de regex",        // tooltip shown for the close-editor icon
 
         // action buttons
         addPatterns: "ajouter des motifs",               // button text
@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "Annuler la dernière application",  // button tooltip
         save: "sauvegarder",                             // button text
         saveTooltip: "Enregistrer cette session pour une utilisation ultérieure", // button tooltip
+        load: "charger",                                 // dropdown button text
+        loadTooltip: "Charger une session enregistrée",  // dropdown button tooltip
 
         // session management
         nameSession: "Entrez un nom pour cette session", // the prompt shown when saving the session
         loadSession: 'Charger la session "{name}"',      // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Supprimer la session "{name}"'   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        deleteSession: 'Supprimer la session "{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Déplacer la session "{name}" (glisser ou appuyer sur haut/bas)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Déplacée à la position {position} sur {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };

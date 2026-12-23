@@ -59,7 +59,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
         /*********
         ** Fields
         *********/
-        self.version = "0.15.1";
+        self.version = "0.16.0";
         self.strings = {
             // main UI
             header: "Regex editor",                       // the header text shown in the form
@@ -77,11 +77,15 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             undoTooltip: "Undo the last apply",           // button tooltip
             save: "save",                                 // button text
             saveTooltip: "Save this session for later use", // button tooltip
+            load: "load",                                 // dropdown button text
+            loadTooltip: "Load a saved session",          // dropdown button tooltip
 
             // session management
             nameSession: "Enter a name for this session", // the prompt shown when saving the session
             loadSession: 'Load session "{name}"',         // tooltip shown for a saved session, where {name} is replaced with the session name
-            deleteSession: 'Delete session "{name}"'      // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+            deleteSession: 'Delete session "{name}"',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+            moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip on session move handles, where {name} is replaced with the session name
+            sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with their numbers
         };
         const state = {
             undoText: null,      // the original text before the last patterns were applied
@@ -255,7 +259,6 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             const patterns = _getPatterns();
             const sessions = pathoschild.util.storage.Read("tsre-sessions") || [];
             sessions.push(sessionName);
-            sessions.sort();
             pathoschild.util.storage.Write("tsre-sessions", sessions);
             pathoschild.util.storage.Write(`tsre-sessions.${sessionName}`, patterns);
 
@@ -284,6 +287,118 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             pathoschild.util.storage.Delete(`tsre-sessions.${sessionName}`);
 
             _populateSessionList();
+
+            const focusOn = sessions.length
+                ? "#re-sessions summary"
+                : "#regex-editor .re-save"; // dropdown is hidden when empty
+            $(focusOn).trigger("focus");
+        };
+
+        /**
+         * Swap a session with the one above or below it in the list, if any.
+         * @param {jQuery} $session The session element to move.
+         * @param {boolean} moveUp Whether to move the session up (true) or down (false).
+         */
+        const _moveSession = ($session, moveUp) => {
+            // move the other session, since detaching this one would lose focus and pointer capture
+            if (moveUp)
+                $session.prev().insertAfter($session);
+            else
+                $session.next().insertBefore($session);
+        };
+
+        /**
+         * Save the session list after a session is reordered, and announce the change for screen readers.
+         * @param {jQuery} $session The session element that was moved.
+         */
+        const _saveSessionOrder = $session => {
+            // get new order
+            const saved = pathoschild.util.storage.Read("tsre-sessions") || [];
+            const $sessions = $session.parent().children();
+            const shown = $sessions
+                .map((i, item) => $(item).data("name"))
+                .get();
+            const sessions = shown
+                .filter(name => saved.includes(name))
+                .concat(saved.filter(name => !shown.includes(name)));
+
+            // save order
+            pathoschild.util.storage.Write("tsre-sessions", sessions);
+
+            // announce for screen readers
+            $("#re-sessions .re-session-status").text(
+                self.strings.sessionMoved
+                    .replace("{position}", $session.index() + 1)
+                    .replace("{total}", $sessions.length)
+            );
+        };
+
+        /**
+         * Create the move handle used to reorder a session by dragging it or pressing the arrow keys.
+         * @param {string} sessionName The unique name of the session.
+         */
+        const _createSessionHandle = sessionName => {
+            const label = self.strings.moveSession.replace(/\{name\}/g, () => sessionName);
+            let $dragging = null;
+            let startIndex;
+
+            const getMiddle = $element => {
+                const bounds = $element[0].getBoundingClientRect();
+                return (bounds.top + bounds.bottom) / 2;
+            };
+
+            const stopDragging = () => {
+                if (!$dragging)
+                    return;
+
+                $dragging.removeClass("re-session-dragging");
+                if ($dragging.index() !== startIndex)
+                    _saveSessionOrder($dragging);
+                $dragging = null;
+            };
+
+            return _make("button", {
+                "class": "re-session-move",
+                text: "⋮⋮",
+                title: label,
+                "aria-label": label,
+                on: {
+                    click: () => false,
+                    pointerdown: e => {
+                        if (e.button !== 0)
+                            return;
+
+                        e.currentTarget.setPointerCapture(e.originalEvent.pointerId);
+                        $dragging = $(e.currentTarget).closest(".re-session").addClass("re-session-dragging");
+                        startIndex = $dragging.index();
+                    },
+                    pointermove: e => {
+                        if (!$dragging)
+                            return;
+
+                        const y = e.originalEvent.clientY;
+                        while ($dragging.prev().length && y < getMiddle($dragging.prev()))
+                            _moveSession($dragging, true);
+                        while ($dragging.next().length && y > getMiddle($dragging.next()))
+                            _moveSession($dragging, false);
+                    },
+                    pointerup: stopDragging,
+                    pointercancel: stopDragging,
+                    keydown: e => {
+                        if (e.key !== "ArrowUp" && e.key !== "ArrowDown")
+                            return;
+
+                        e.preventDefault(); // don't scroll page
+
+                        const $session = $(e.currentTarget).closest(".re-session");
+                        const oldIndex = $session.index();
+                        _moveSession($session, e.key === "ArrowUp");
+
+                        if ($session.index() !== oldIndex)
+                            _saveSessionOrder($session);
+                    }
+                }
+            });
         };
 
         /**
@@ -291,13 +406,22 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
          */
         const _populateSessionList = () => {
             const sessions = pathoschild.util.storage.Read("tsre-sessions") || [];
-            const container = $("#re-sessions");
-            container.find(".re-session-apply, .re-session-delete").remove();
+            const parent = $("#re-sessions");
+            const container = parent.find("ul");
+
+            parent.toggle(sessions.length > 0);
+            container.empty();
+            parent.find(".re-session-status").empty(); // clear outdated message
+
             for (const session of sessions) {
                 // build layout
-                _make("span", {
+                _make("li", {
                     "class": "re-session",
+                    data: { name: session },
                     append: [
+                        // reorder handle
+                        _createSessionHandle(session),
+
                         // apply link
                         _make("button", {
                             "class": "re-session-apply",
@@ -393,15 +517,29 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
                                             click: self.undo
                                         }).hide(),
 
-                                        // save button & session list
-                                        _make("span", {
+                                        // save button
+                                        _make("button", {
+                                            "class": "re-save",
+                                            text: self.strings.save,
+                                            title: self.strings.saveTooltip,
+                                            click: _saveSession
+                                        }),
+
+                                        // session dropdown
+                                        _make("details", {
                                             id: "re-sessions",
-                                            append: _make("button", {
-                                                "class": "re-save",
-                                                text: self.strings.save,
-                                                title: self.strings.saveTooltip,
-                                                click: _saveSession
-                                            })
+                                            append: [
+                                                _make("summary", { text: self.strings.load, title: self.strings.loadTooltip }),
+                                                _make("ul"),
+                                                _make("span", { "class": "re-session-status", "aria-live": "polite" })
+                                            ],
+                                            keydown: e => {
+                                                const dropdown = e.currentTarget;
+                                                if (e.key === "Escape" && dropdown.open) {
+                                                    dropdown.open = false;
+                                                    $(dropdown).find("summary").trigger("focus");
+                                                }
+                                            }
                                         })
                                     ]
                                 })
@@ -423,8 +561,12 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
 
                 // add sessions
                 _populateSessionList();
+                $(document).on("click.re-sessions", e => {
+                    if (!$(e.target).closest("#re-sessions").length)
+                        $("#re-sessions").prop("open", false);
+                });
                 if (!pathoschild.util.storage.IsAvailable())
-                    $("#re-sessions").hide();
+                    $("#regex-editor").find(".re-save, #re-sessions").hide();
             });
         };
 
@@ -500,6 +642,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
          */
         self.remove = () => {
             $("#regex-editor").remove();
+            $(document).off("click.re-sessions");
         };
 
 

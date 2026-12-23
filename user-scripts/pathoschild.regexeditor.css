@@ -61,10 +61,7 @@
 ** Button formatting
 *********/
 #regex-editor .re-close,
-#regex-editor .re-add,
-#regex-editor .re-execute,
-#regex-editor .re-undo,
-#regex-editor .re-save,
+#regex-editor .re-session-move,
 #regex-editor .re-session-apply,
 #regex-editor .re-session-delete {
     background-color: transparent;
@@ -85,12 +82,33 @@
     background-size: 16px;
 }
 
-#regex-editor .re-add,
-#regex-editor .re-execute,
-#regex-editor .re-undo,
-#regex-editor .re-save {
-    margin-right: 0.5em;
-    padding-left: 18px;
+#regex-editor .re-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+#regex-editor .re-buttons > button,
+#regex-editor .re-buttons > details > summary {
+    padding: 4px 10px;
+    border: 1px solid #A2A9B1;
+    border-radius: 2px;
+    background-color: #F8F9FA;
+    color: #202122; /* Wikimedia Codex: color-base-fixed */
+    font: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+#regex-editor .re-buttons > button:hover,
+#regex-editor .re-buttons > details > summary:hover,
+#regex-editor .re-buttons > details[open] > summary {
+    background-color: #EAECF0;
+}
+
+#regex-editor .re-buttons > button {
+    padding-left: 27px; /* space for icon */
+    background-position: 6px center;
     background-repeat: no-repeat;
     background-size: 16px;
 }
@@ -111,24 +129,66 @@
     background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Noun_project_-_USB.svg/20px-Noun_project_-_USB.svg.png');
 }
 
+
+/*********
+** Sessions dropdown
+*********/
 #regex-editor #re-sessions {
-    display: inline-block;
-    padding: 2px;
-    border: 1px solid #CCC;
-    border-radius: 2px;
+    position: relative;
 }
 
-#regex-editor .re-session-apply {
+#regex-editor #re-sessions ul {
+    position: absolute;
+    z-index: 100; /* render above page content */
+    inset-inline-start: 0; /* equivalent to `left: 0` for LTR and `right: 0` for RTL languages */
+    margin: 2px 0 0;
     padding: 2px;
-    font-size: 0.9em;
-    background-color: #6C6;
+    border: 1px solid #a2a9b1;
     border-radius: 2px;
+    background: #FFF;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    list-style: none;
 }
 
-#regex-editor .re-session-delete {
-    padding: 0;
-    margin-right: 0.5em;
+#regex-editor #re-sessions li {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#regex-editor #re-sessions li:hover,
+#regex-editor #re-sessions li.re-session-dragging {
+    background: #EAECF0;
+}
+
+#regex-editor #re-sessions li .re-session-move {
+    padding: 4px;
+    color: #54595D;
+    cursor: move;
+    touch-action: none; /* let touch users drag the handle instead of scrolling the page */
+}
+
+#regex-editor #re-sessions li .re-session-apply {
+    flex-grow: 1;
+    padding: 4px 6px;
+    color: #202122; /* Wikimedia Codex: color-base-fixed */
+    text-align: start;
+}
+
+#regex-editor #re-sessions li .re-session-delete {
+    padding: 4px 6px;
     font-family: monospace;
     font-weight: bold;
     color: red;
+}
+
+/* screen reader status update text */
+#regex-editor #re-sessions .re-session-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

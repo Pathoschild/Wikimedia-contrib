@@ -26,10 +26,14 @@ pathoschild.i18n = {
         undoTooltip: "Поништи претходну измену", // button tooltip
         save: "Сачувај",                         // button text
         saveTooltip: "Сачувај ову сесију за касније коришћење", // button tooltip
+        load: "load",                            // dropdown button text
+        loadTooltip: "Load a saved session",     // dropdown button tooltip
 
         // session management
         nameSession: "Унеси име за ову сесију",  // the prompt shown when saving the session
-        loadSession: "Учитај сесију «{name}»",  // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: "Уклони сесију «{name}»"   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        loadSession: "Учитај сесију «{name}»",   // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: "Уклони сесију «{name}»", // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+        moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
+        sessionMoved: "Moved to position {position} of {total}" // screen reader message after moving a session, where {position} and {total} are replaced with numbers
     }
 };
