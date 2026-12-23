@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "ajouter des motifs",               // button text
         addPatternsTooltip: "Ajouter des motifs",        // button tooltip
+        removePatternsTooltip: "Supprimer ces motifs", // button tooltip
         apply: "appliquer",                              // button text
         applyTooltip: "Effectuer les motifs ci-dessus",  // button tooltip
         undo: "annuler la dernière application",         // button text

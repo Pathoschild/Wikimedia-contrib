@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "پیٹرنز شامل کریں",                  // button text
         addPatternsTooltip: "خانہ ہائے تلاش و تبدیلی شامل کریں", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "اطلاق",                               // button text
         applyTooltip: "درج بالا پیٹرنز کو نافذ کریں",   // button tooltip
         undo: "آخری تنفیذ کا استرجع کریں",                  // button text

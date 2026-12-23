@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "Dodaj šablone",            // button text
         addPatternsTooltip: "Dodaj polje za pretragu i zamenu", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "Primeni",                        // button text
         applyTooltip: "Izvedite gornje šablone", // button tooltip
         undo: "Poništi prethodnu izmenu",        // button text

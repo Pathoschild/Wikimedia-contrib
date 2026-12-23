@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "প্যাটার্ন যোগ",                  // button text
         addPatternsTooltip: "অনুসন্ধান ও প্রতিস্থাপন বাক্স যোগ করুন", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "প্রয়োগ করুন",                               // button text
         applyTooltip: "উপরের প্যাটার্ন সঞ্চালন করুন",   // button tooltip
         undo: "সর্বশেষ প্রয়োগ বাতিল করুন",                  // button text

@@ -61,6 +61,7 @@
 ** Button formatting
 *********/
 #regex-editor .re-close,
+#regex-editor .re-pattern-remove,
 #regex-editor .re-session-move,
 #regex-editor .re-session-apply,
 #regex-editor .re-session-delete {
@@ -80,6 +81,20 @@
     background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Noun_project_-_supprimer_round.svg/20px-Noun_project_-_supprimer_round.svg.png');
     background-repeat: no-repeat;
     background-size: 16px;
+}
+
+#regex-editor .re-pattern {
+    position: relative;
+}
+
+#regex-editor .re-pattern-remove {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0; /* equivalent to `right: 0` for LTR and `left: 0` for RTL languages */
+    padding: 0 6px;
+    font-family: monospace;
+    font-weight: bold;
+    color: red;
 }
 
 #regex-editor .re-buttons {

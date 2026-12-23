@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "añadir patrones",           // button text
         addPatternsTooltip: "Añadir botones de búsqueda y reemplazo", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "aplicar",                         // button text
         applyTooltip: "Realizar los patrones designados más arriba", // button tooltip
         undo: "deshacer lo último",               // button text

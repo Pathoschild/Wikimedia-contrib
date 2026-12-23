@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "パターンを追加する",                  // button text
         addPatternsTooltip: "検索・置換ボックスを追加する", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "適用する",                                  // button text
         applyTooltip: "上記のパターンを適用する",           // button tooltip
         undo: "最後の適用を取り消す",                       // button text

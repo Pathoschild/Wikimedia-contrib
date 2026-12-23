@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "Weiteres Feld",                   // button text
         addPatternsTooltip: "Weiteres Feld für Such- und Ersetzungsmuster hinzufügen", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "Anwenden",                              // button text
         applyTooltip: "Obenstehende Muster anwenden",   // button tooltip
         undo: "Letzte Ersetzung zurücknehmen",          // button text

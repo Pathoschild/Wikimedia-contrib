@@ -71,6 +71,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             // action buttons
             addPatterns: "add patterns",                  // button text
             addPatternsTooltip: "Add search & replace boxes", // button tooltip
+            removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
             apply: "apply",                               // button text
             applyTooltip: "Perform the above patterns",   // button tooltip
             undo: "undo the last apply",                  // button text
@@ -92,6 +93,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             undoText: null,      // the original text before the last patterns were applied
             $target: null,       // the DOM elements before which to insert the regex editor UI
             editor: null,        // the TemplateScript editor
+            lastPatternId: 0,    // the ID of the last pair of search & replace boxes added
             initialisation: null // a promise completed when initialisation is done
         };
         self.config = $.extend(
@@ -155,7 +157,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
          * @param {string} replace The replace text to preload (if any).
          */
         const _addInputs = (search, replace) => {
-            const id = $(".re-pattern").length + 1;
+            const id = ++state.lastPatternId;
 
             // stringify regex
             if (search && search instanceof RegExp)
@@ -177,7 +179,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
                             }),
                             $search = _make("textarea", {
                                 name: `re-search-${id}`,
-                                tabindex: id + 100,
+                                tabindex: id * 100,
                                 "class": "search",
                                 text: search
                             })
@@ -192,7 +194,17 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
                         text: replace,
                         contenteditable: true,
                         name: `re-replace-${id}`,
-                        tabindex: id + 101
+                        tabindex: id * 100 + 1
+                    }),
+
+                    // remove button
+                    _make("button", {
+                        "class": "re-pattern-remove",
+                        text: "x",
+                        title: self.strings.removePatternsTooltip,
+                        "aria-label": self.strings.removePatternsTooltip,
+                        tabindex: id * 100 + 2,
+                        click: e => { _removeInputs($(e.currentTarget).closest(".re-pattern")); }
                     })
                 ],
                 appendTo: "#regex-editor ol:first"
@@ -214,6 +226,23 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
 
             // format initial text
             updateFormatting();
+        };
+
+        /**
+         * Remove a pair of regular expression input boxes from the regex editor.
+         * @param {jQuery} $pattern The pattern element to remove.
+         */
+        const _removeInputs = $pattern => {
+            const index = $pattern.index();
+            $pattern.remove();
+
+            // always keep at least one pair
+            if (!$(".re-pattern").length)
+                _addInputs();
+
+            // focus the pair that took its place
+            const $patterns = $(".re-pattern");
+            $patterns.eq(Math.min(index, $patterns.length - 1)).find(".search").trigger("focus");
         };
 
         /**

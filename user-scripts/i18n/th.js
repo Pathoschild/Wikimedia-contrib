@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "เพิ่มรูปแบบ",                     	// button text
         addPatternsTooltip: "เพิ่มช่องสำหรับค้นหาและแทนที่",	// button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "ใช้งาน",                              	// button text
         applyTooltip: "เริ่มการทำงานของรูปแบบด้านบน",     	// button tooltip
         undo: "ย้อน",                                	// button text

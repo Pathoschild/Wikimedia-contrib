@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "添加新模式",           // button text
         addPatternsTooltip: "添加一个新的查找替换框", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "应用",                         // button text
         applyTooltip: "应用以上模式", // button tooltip
         undo: "撤销上一步应用",               // button text

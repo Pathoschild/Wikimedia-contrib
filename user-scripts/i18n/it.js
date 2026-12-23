@@ -19,6 +19,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "aggiungi modello",                        // button text
         addPatternsTooltip: "Aggiungi caselle cerca & sostituisci", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "applica",                                       // button text
         applyTooltip: "Esegui il modello",                      // button tooltip
         undo: "annulla l'ultimo applica",                       // button text

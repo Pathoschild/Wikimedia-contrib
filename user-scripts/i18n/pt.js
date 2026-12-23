@@ -20,6 +20,7 @@ pathoschild.i18n = {
         // action buttons
         addPatterns: "incluir padrões",                          // button text
         addPatternsTooltip: "Incluir caixas de localizar e substituir", // button tooltip
+        removePatternsTooltip: "Remove these search & replace boxes", // button tooltip
         apply: "aplicar",                                        // button text
         applyTooltip: "Executar os padrões acima",               // button tooltip
         undo: "desfazer a última aplicação",                     // button text
