@@ -53,6 +53,7 @@
 #regex-editor .search {
     z-index: 2;
     background: transparent;
+    color: #202122; /* Wikimedia Codex: color-base-fixed */
 }
 
 
@@ -77,6 +78,8 @@
     right: 10px;
     width: 16px;
     height: 16px;
+    border-radius: 50%;
+    background-color: #F8F9FA; /* show the icon's transparent 'x' on dark themes */
     background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Noun_project_-_supprimer_round.svg/20px-Noun_project_-_supprimer_round.svg.png');
     background-repeat: no-repeat;
     background-size: 16px;
