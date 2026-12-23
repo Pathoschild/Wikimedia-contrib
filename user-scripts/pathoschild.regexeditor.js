@@ -82,6 +82,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
 
             // session management
             nameSession: "Enter a name for this session", // the prompt shown when saving the session
+            overwriteSession: 'Replace the existing session "{name}"?', // confirmation shown when saving a session whose name is already used, where {name} is replaced with the session name
             loadSession: 'Load session "{name}"',         // tooltip shown for a saved session, where {name} is replaced with the session name
             deleteSession: 'Delete session "{name}"',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
             moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip on session move handles, where {name} is replaced with the session name
@@ -255,11 +256,18 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             if (!sessionName)
                 return;
 
+            // confirm overwrite
+            const sessions = pathoschild.util.storage.Read("tsre-sessions") || [];
+            const exists = sessions.includes(sessionName);
+            if (exists && !confirm(self.strings.overwriteSession.replace(/\{name\}/g, () => sessionName)))
+                return;
+
             // save patterns
             const patterns = _getPatterns();
-            const sessions = pathoschild.util.storage.Read("tsre-sessions") || [];
-            sessions.push(sessionName);
-            pathoschild.util.storage.Write("tsre-sessions", sessions);
+            if (!exists) {
+                sessions.push(sessionName);
+                pathoschild.util.storage.Write("tsre-sessions", sessions);
+            }
             pathoschild.util.storage.Write(`tsre-sessions.${sessionName}`, patterns);
 
             // update list

@@ -31,6 +31,7 @@ pathoschild.i18n = {
 
         // session management
         nameSession: "Entrez un nom pour cette session", // the prompt shown when saving the session
+        overwriteSession: 'Remplacer la session existante "{name}" ?', // confirmation shown when saving a session whose name is already used, where {name} is replaced with the session name
         loadSession: 'Charger la session "{name}"',      // tooltip shown for a saved session, where {name} is replaced with the session name
         deleteSession: 'Supprimer la session "{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         moveSession: 'Déplacer la session "{name}" (glisser ou appuyer sur haut/bas)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name

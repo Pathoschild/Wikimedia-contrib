@@ -31,6 +31,7 @@ pathoschild.i18n = {
 
         // session management
         nameSession: "اس نشست کا نام درج کریں", // the prompt shown when saving the session
+        overwriteSession: 'Replace the existing session "{name}"?', // confirmation shown when saving a session whose name is already used, where {name} is replaced with the session name
         loadSession: '"{name}" نشست لوڈ کریں',         // tooltip shown for a saved session, where {name} is replaced with the session name
         deleteSession: '"{name}" نشست حذف کریں',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name

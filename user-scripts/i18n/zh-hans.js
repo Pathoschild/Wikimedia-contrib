@@ -31,6 +31,7 @@ pathoschild.i18n = {
 
         // session management
         nameSession: "输入该会话的名称：", // the prompt shown when saving the session
+        overwriteSession: 'Replace the existing session "{name}"?', // confirmation shown when saving a session whose name is already used, where {name} is replaced with the session name
         loadSession: '载入会话"{name}"',    // tooltip shown for a saved session, where {name} is replaced with the session name
         deleteSession: '删除会话"{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         moveSession: 'Move session "{name}" (drag or press up/down)', // tooltip shown for the reorder handle on a saved session, where {name} is replaced with the session name
