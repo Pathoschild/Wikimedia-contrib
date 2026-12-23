@@ -272,15 +272,11 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
          * @param {string} sessionName The unique name of the session to delete.
          */
         const _deleteSession = sessionName => {
-            const sessions = pathoschild.util.storage.Read("tsre-sessions") || [];
-            const index = sessions.indexOf(sessionName);
-            if (index === -1)
-                return;
-
-            sessions.splice(index, 1);
+            const sessions = (pathoschild.util.storage.Read("tsre-sessions") || [])
+                .filter(name => name !== sessionName);
 
             pathoschild.util.storage.Write("tsre-sessions", sessions);
-            pathoschild.util.storage.Delete(sessionName);
+            pathoschild.util.storage.Delete(`tsre-sessions.${sessionName}`);
 
             _populateSessionList();
         };
