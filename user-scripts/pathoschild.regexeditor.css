@@ -77,7 +77,9 @@
     right: 10px;
     width: 16px;
     height: 16px;
-    background: url('//upload.wikimedia.org/wikipedia/commons/thumb/4/47/Noun_project_-_supprimer_round.svg/16px-Noun_project_-_supprimer_round.svg.png') no-repeat;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Noun_project_-_supprimer_round.svg/20px-Noun_project_-_supprimer_round.svg.png');
+    background-repeat: no-repeat;
+    background-size: 16px;
 }
 
 #regex-editor .re-add,
@@ -86,22 +88,24 @@
 #regex-editor .re-save {
     margin-right: 0.5em;
     padding-left: 18px;
+    background-repeat: no-repeat;
+    background-size: 16px;
 }
 
 #regex-editor .re-add {
-    background: url('//upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Noun_project_-_plus_round.svg/16px-Noun_project_-_plus_round.svg.png') no-repeat;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Noun_project_-_plus_round.svg/20px-Noun_project_-_plus_round.svg.png');
 }
 
 #regex-editor .re-execute {
-    background: url('//upload.wikimedia.org/wikipedia/commons/thumb/5/57/Noun_project_-_crayon.svg/16px-Noun_project_-_crayon.svg.png') no-repeat;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Noun_project_-_crayon.svg/20px-Noun_project_-_crayon.svg.png');
 }
 
 #regex-editor .re-undo {
-    background: url('//upload.wikimedia.org/wikipedia/commons/thumb/1/13/Noun_project_-_Undo.svg/16px-Noun_project_-_Undo.svg.png') no-repeat;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Noun_project_-_Undo.svg/20px-Noun_project_-_Undo.svg.png');
 }
 
 #regex-editor .re-save {
-    background: url('//upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Noun_project_-_USB.svg/16px-Noun_project_-_USB.svg.png') no-repeat;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Noun_project_-_USB.svg/20px-Noun_project_-_USB.svg.png');
 }
 
 #regex-editor #re-sessions {
