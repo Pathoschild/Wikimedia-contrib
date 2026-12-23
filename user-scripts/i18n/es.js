@@ -10,13 +10,14 @@ pathoschild.i18n = {
         regexEditor: "Editor de regex" // the default 'regex editor' script
     },
     regexeditor: {
+        // main UI
         header: "Editor de regex",                // the header text shown in the form
+        instructions: 'Introduce cualquier número de expresiones regulares a ejecutar. El patrón de búsqueda puede ser tipo "{code|text=patrón de búsqueda}" o "{code|text=/patrón/modificadores}", y el patrón de reemplazos puede contener referencias a grupos como "{code|text=$1}" (ver {helplink|text=tutorial|title=Tutorial JavaScript regex|url=https://www.regular-expressions.info/javascript.html}).',
         search: "Buscar",                         // the search input label
         replace: "Reemplazar",                    // the replace input label
-        nameSession: "Introduzca un nombre para esta sesión", // the prompt shown when saving the session
-        loadSession: 'Cargar sesión "{name}"',    // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Borrar sesión "{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         closeEditor: "Cerrar el editor de regex", // tooltip shown for the close-editor icon
+
+        // action buttons
         addPatterns: "añadir patrones",           // button text
         addPatternsTooltip: "Añadir botones de búsqueda y reemplazo", // button tooltip
         apply: "aplicar",                         // button text
@@ -25,6 +26,10 @@ pathoschild.i18n = {
         undoTooltip: "Deshacer lo último",        // button tooltip
         save: "guardar",                          // button text
         saveTooltip: "Guardar esta sesión para uso posterior", // button tooltip
-        instructions: 'Introduce cualquier número de expresiones regulares a ejecutar. El patrón de búsqueda puede ser tipo "{code|text=patrón de búsqueda}" o "{code|text=/patrón/modificadores}", y el patrón de reemplazos puede contener referencias a grupos como "{code|text=$1}" (ver {helplink|text=tutorial|title=Tutorial JavaScript regex|url=https://www.regular-expressions.info/javascript.html}).'
+
+        // session management
+        nameSession: "Introduzca un nombre para esta sesión", // the prompt shown when saving the session
+        loadSession: 'Cargar sesión "{name}"',    // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: 'Borrar sesión "{name}"'   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
     }
 };

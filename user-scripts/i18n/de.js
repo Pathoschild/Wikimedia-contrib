@@ -10,13 +10,14 @@ pathoschild.i18n = {
         regexEditor: "Regex-Editor" // the default 'regex editor' script
     },
     regexeditor: {
+        // main UI
         header: "Regex-Editor",                         // the header text shown in the form
+        instructions: 'Gib einen Regulären Ausdruck ein, der angewendet werden soll. Das Suchmuster kann eine einfache Folge sein wie "{code|text=Suchmuster}" oder ein Ausdruck "{code|text=/Muster/Modifikatoren}" und das Ersetzungsmuster kann Referenzgruppen enthalten wie "{code|text=$1}" (siehe {helplink|text=englisches Tutorial|title=JavaScript-Regex-Tutorial|url=https://www.regular-expressions.info/javascript.html}).',
         search: "Suchen",                               // the search input label
         replace: "Ersetzen",                            // the replace input label
-        nameSession: "Namen für diese Sitzung angeben", // the prompt shown when saving the session
-        loadSession: 'Sitzung "{name}" laden',          // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Sitzung "{name}" löschen',      // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         closeEditor: "Regex-Editor schließen",          // tooltip shown for the close-editor icon
+
+        // action buttons
         addPatterns: "Weiteres Feld",                   // button text
         addPatternsTooltip: "Weiteres Feld für Such- und Ersetzungsmuster hinzufügen", // button tooltip
         apply: "Anwenden",                              // button text
@@ -25,6 +26,10 @@ pathoschild.i18n = {
         undoTooltip: "Letzte Ersetzung rückgängig machen", // button tooltip
         save: "Speichern",                              // button text
         saveTooltip: "Diese Sitzung zur erneuten Verwendung speichern", // button tooltip
-        instructions: 'Gib einen Regulären Ausdruck ein, der angewendet werden soll. Das Suchmuster kann eine einfache Folge sein wie "{code|text=Suchmuster}" oder ein Ausdruck "{code|text=/Muster/Modifikatoren}" und das Ersetzungsmuster kann Referenzgruppen enthalten wie "{code|text=$1}" (siehe {helplink|text=englisches Tutorial|title=JavaScript-Regex-Tutorial|url=https://www.regular-expressions.info/javascript.html}).'
+
+        // session management
+        nameSession: "Namen für diese Sitzung angeben", // the prompt shown when saving the session
+        loadSession: 'Sitzung "{name}" laden',          // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: 'Sitzung "{name}" löschen'       // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
     }
 };

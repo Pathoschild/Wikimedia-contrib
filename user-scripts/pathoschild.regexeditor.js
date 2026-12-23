@@ -61,13 +61,14 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
         *********/
         self.version = "0.15.1";
         self.strings = {
-            header: "Regex editor", // the header text shown in the form
-            search: "Search",       // the search input label
-            replace: "Replace",     // the replace input label
-            nameSession: "Enter a name for this session", // the prompt shown when saving the session
-            loadSession: 'Load session "{name}"',         // tooltip shown for a saved session, where {name} is replaced with the session name
-            deleteSession: 'Delete session "{name}"',     // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
+            // main UI
+            header: "Regex editor",                       // the header text shown in the form
+            instructions: 'Enter any number of regular expressions to execute. The search pattern can be like "{code|text=search pattern}" or "{code|text=/pattern/modifiers}", and the replace pattern can contain reference groups like "{code|text=$1}" (see {helplink|text=tutorial|title=JavaScript regex tutorial|url=https://www.regular-expressions.info/javascript.html}).',
+            search: "Search",                             // the search input label
+            replace: "Replace",                           // the replace input label
             closeEditor: "Close the regex editor",        // tooltip shown for the close-editor icon
+
+            // action buttons
             addPatterns: "add patterns",                  // button text
             addPatternsTooltip: "Add search & replace boxes", // button tooltip
             apply: "apply",                               // button text
@@ -76,7 +77,11 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
             undoTooltip: "Undo the last apply",           // button tooltip
             save: "save",                                 // button text
             saveTooltip: "Save this session for later use", // button tooltip
-            instructions: 'Enter any number of regular expressions to execute. The search pattern can be like "{code|text=search pattern}" or "{code|text=/pattern/modifiers}", and the replace pattern can contain reference groups like "{code|text=$1}" (see {helplink|text=tutorial|title=JavaScript regex tutorial|url=https://www.regular-expressions.info/javascript.html}).'
+
+            // session management
+            nameSession: "Enter a name for this session", // the prompt shown when saving the session
+            loadSession: 'Load session "{name}"',         // tooltip shown for a saved session, where {name} is replaced with the session name
+            deleteSession: 'Delete session "{name}"'      // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         };
         const state = {
             undoText: null,      // the original text before the last patterns were applied

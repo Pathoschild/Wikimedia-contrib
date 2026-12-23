@@ -10,13 +10,14 @@ pathoschild.i18n = {
         regexEditor: "Уређивач регуларних израза."  // the default 'regex editor' script
     },
     regexeditor: {
+        // main UI
         header: "Уређивач регуларних израза",   // the header text shown in the form
+        instructions: "Унесите било који број регуларних израза за извршавање. Шема за претрагу може бити попут «{code|text=претрага узорка}», било као «{code|text=/шаблон/застава}», и заменски шаблон може садржавати референтне групе као што су «{code|text=$1}» (види {helplink|text=tutorial|title=Туторијал|url=https://www.regular-expressions.info/javascript.html}).",
         search: "Претражи",                           // the search input label
         replace: "Замени",                         // the replace input label
-        nameSession: "Унеси име за ову сесију",  // the prompt shown when saving the session
-        loadSession: "Учитај сесију «{name}»",  // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: "Уклони сесију «{name}»",  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         closeEditor: "Затвори уређивач",           // tooltip shown for the close-editor icon
+
+        // action buttons
         addPatterns: "Додај шаблоне",            // button text
         addPatternsTooltip: "Додај поље за претрагу и замену", // button tooltip
         apply: "Примени",                        // button text
@@ -25,6 +26,10 @@ pathoschild.i18n = {
         undoTooltip: "Поништи претходну измену", // button tooltip
         save: "Сачувај",                         // button text
         saveTooltip: "Сачувај ову сесију за касније коришћење", // button tooltip
-        instructions: "Унесите било који број регуларних израза за извршавање. Шема за претрагу може бити попут «{code|text=претрага узорка}», било као «{code|text=/шаблон/застава}», и заменски шаблон може садржавати референтне групе као што су «{code|text=$1}» (види {helplink|text=tutorial|title=Туторијал|url=https://www.regular-expressions.info/javascript.html})."
+
+        // session management
+        nameSession: "Унеси име за ову сесију",  // the prompt shown when saving the session
+        loadSession: "Учитај сесију «{name}»",  // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: "Уклони сесију «{name}»"   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
     }
 };

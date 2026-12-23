@@ -10,13 +10,14 @@ pathoschild.i18n = {
         regexEditor: "éditeur regex" // the default 'regex editor' script
     },
     regexeditor: {
+        // main UI
         header: "éditeur regex",                         // the header text shown in the form
+        instructions: "Entrez un nombre quelconque d'expressions régulières à exécuter. Le motif de recherche peut être « {code|text=texte simple} » ou un motif regex tel que « {code|text=/motif/modificateurs} », et le remplacement peut contenir des groupes de référence tel que « {code|text=$1} » (voir {helplink|text=un tutoriel (en anglais)|title=tutoriel de regex JavaScript|url=https://www.regular-expressions.info/javascript.html}).",
         search: "Recherche",                             // the search input label
         replace: "Remplacement",                         // the replace input label
-        nameSession: "Entrez un nom pour cette session", // the prompt shown when saving the session
-        loadSession: 'Charger la session "{name}"',      // tooltip shown for a saved session, where {name} is replaced with the session name
-        deleteSession: 'Supprimer la session "{name}"',  // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
         closeEditor: "Fermer l'éditeur de regex",       // tooltip shown for the close-editor icon
+
+        // action buttons
         addPatterns: "ajouter des motifs",               // button text
         addPatternsTooltip: "Ajouter des motifs",        // button tooltip
         apply: "appliquer",                              // button text
@@ -25,6 +26,10 @@ pathoschild.i18n = {
         undoTooltip: "Annuler la dernière application",  // button tooltip
         save: "sauvegarder",                             // button text
         saveTooltip: "Enregistrer cette session pour une utilisation ultérieure", // button tooltip
-        instructions: "Entrez un nombre quelconque d'expressions régulières à exécuter. Le motif de recherche peut être « {code|text=texte simple} » ou un motif regex tel que « {code|text=/motif/modificateurs} », et le remplacement peut contenir des groupes de référence tel que « {code|text=$1} » (voir {helplink|text=un tutoriel (en anglais)|title=tutoriel de regex JavaScript|url=https://www.regular-expressions.info/javascript.html})."
+
+        // session management
+        nameSession: "Entrez un nom pour cette session", // the prompt shown when saving the session
+        loadSession: 'Charger la session "{name}"',      // tooltip shown for a saved session, where {name} is replaced with the session name
+        deleteSession: 'Supprimer la session "{name}"'   // tooltip shown for the delete icon on a saved session, where {name} is replaced with the session name
     }
 };
