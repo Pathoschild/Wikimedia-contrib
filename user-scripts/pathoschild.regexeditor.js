@@ -297,7 +297,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
                         _make("button", {
                             "class": "re-session-apply",
                             text: session,
-                            title: self.strings.loadSession.replace(/\{name\}/g, session),
+                            title: self.strings.loadSession.replace(/\{name\}/g, () => session),
                             click: () => { _loadSession(session); return false; }
                         }),
 
@@ -305,7 +305,7 @@ window.pathoschild = window.pathoschild || {}; // use window for ResourceLoader 
                         _make("button", {
                             "class": "re-session-delete",
                             text: "x",
-                            title: self.strings.deleteSession.replace(/\{name\}/g, session),
+                            title: self.strings.deleteSession.replace(/\{name\}/g, () => session),
                             click: () => { _deleteSession(session); return false; }
                         })
                     ],
